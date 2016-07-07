@@ -68,4 +68,94 @@ $ docker run -it --rm -p 80:80 tonygilkerson/ppongsvr:v2
 ```
 
 
+***
+
+# Create RabbitMQ exchange
+
+```
+{
+  "id": "/rabbitmq",
+  "cmd": null,
+  "cpus": 0.5,
+  "mem": 250,
+  "disk": 0,
+  "instances": 1,
+  "constraints": [
+    [
+      "hostname",
+      "UNIQUE"
+    ]
+  ],
+  "container": {
+    "type": "DOCKER",
+    "volumes": [],
+    "docker": {
+      "image": "rabbitmq:3-management",
+      "network": "BRIDGE",
+      "portMappings": [
+        {
+          "containerPort": 15672,
+          "hostPort": 0,
+          "servicePort": 10101,
+          "protocol": "tcp",
+          "labels": {}
+        },
+        {
+          "containerPort": 5672,
+          "hostPort": 0,
+          "servicePort": 10102,
+          "protocol": "tcp",
+          "labels": {}
+        },
+        {
+          "containerPort": 25672,
+          "hostPort": 0,
+          "servicePort": 10103,
+          "protocol": "tcp",
+          "labels": {}
+        }
+      ],
+      "privileged": false,
+      "parameters": [
+        {
+          "key": "hostname",
+          "value": "my-rabbit"
+        },
+        {
+          "key": "name",
+          "value": "some-rabbit"
+        }
+      ],
+      "forcePullImage": false
+    }
+  },
+  "env": {
+    "RABBITMQ_DEFAULT_VHOST": "my_vhost"
+  },
+  "labels": {
+    "HAPROXY_GROUP": "external, internal"
+  },
+  "portDefinitions": [
+    {
+      "port": 10101,
+      "protocol": "tcp",
+      "labels": {}
+    },
+    {
+      "port": 10102,
+      "protocol": "tcp",
+      "labels": {}
+    },
+    {
+      "port": 10103,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
+```
+
+
+#
+
 go to [[demo]] page...
