@@ -12,7 +12,7 @@ virtual host: my_vhost
 
 
 
-# Get repo
+# Get repo  (todo fix text)
 
 ```
 #fist time do...
@@ -26,7 +26,7 @@ $ cd ~/Documents/GitHub/node-demo-ping-pong
 
 ````
 
-# Build ppongsvr Container
+# Build ppongsvr Container (todo fix text)
 
 Note, currently doing build on boot2docker VM.  Native docker is coming to Windows soon :-)
 
