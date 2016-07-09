@@ -106,6 +106,10 @@ $ cd ~/Documents/GitHub/demo-node-red-on-dcos
 This is similar to the following docker command:
 $ docker run --hostname my-rabbit --name some-rabbit -e RABBITMQ_DEFAULT_VHOST=my_vhost -p 15672:15672 -p 5672:5672 -p 25672:25672 rabbitmq:3-management
 
+
+try to link:
+docker run -it --link  some-rabbit:some-rabbit -p 1880:1880 tonygilkerson/noderedsvr:v1
+
 ```
 
 # Create Node-RED server task
