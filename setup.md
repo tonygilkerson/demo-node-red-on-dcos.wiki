@@ -3,7 +3,6 @@
 
 First time do this on workstation...
 ```
-
 ### CODE
 $ cd ~/Documents/GitHub/demo-node-red-on-dcos
 $ git clone https://github.com/tonygilkerson/demo-node-red-on-dcos.git demo-node-red-on-dcos
@@ -17,6 +16,43 @@ otherwise just do this...
 ```
 $ cd ~/Documents/GitHub/demo-node-red-on-dcos
 ````
+
+# Build Containers
+
+login into boot to docker
+```
+$ ssh docker@192.168.99.100
+docker@192.168.99.100's password:
+                        ##         .
+                  ## ## ##        ==
+               ## ## ## ## ##    ===
+           /"""""""""""""""""\___/ ===
+      ~~~ {~~ ~~~~ ~~~ ~~~~ ~~~ ~ /  ===- ~~~
+           \______ o           __/
+             \    \         __/
+              \____\_______/
+ _                 _   ____     _            _
+| |__   ___   ___ | |_|___ \ __| | ___   ___| | _____ _ __
+| '_ \ / _ \ / _ \| __| __) / _` |/ _ \ / __| |/ / _ \ '__|
+| |_) | (_) | (_) | |_ / __/ (_| | (_) | (__|   <  __/ |
+|_.__/ \___/ \___/ \__|_____\__,_|\___/ \___|_|\_\___|_|
+Boot2Docker version 1.11.2, build HEAD : a6645c3 - Wed Jun  1 22:59:51 UTC 2016
+Docker version 1.11.2, build b9f10c9
+docker@boot2docker:~$
+```
+
+Make RabbitMQ Container
+```
+$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/rabbitmq/
+
+$ docker build -t tonygilkerson/rabbitmqsvr:v1 .
+$ docker push tonygilkerson/rabbitmqsvr:v1
+
+# verify...
+$ docker run --hostname my-rabbit --name some-rabbit -e RABBITMQ_DEFAULT_VHOST=my_vhost -p 15672:15672 -p 5672:5672 -p 25672:25672 tonygilkerson/rabbitmqsvr:v1
+
+```
+
 
 
 # Create RabbitMQ exchange task
