@@ -4,4 +4,4 @@ The purpose of this project is to document and give instructions on how to run a
 
 In short we are using node-red a micro-services workflow engine.
 
-see the [[setup]] page then to run the demo see the [[demo]] page.
+see the [[setup]] page then to run the demo see the [[demo]] page..
