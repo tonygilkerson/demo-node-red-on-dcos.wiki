@@ -51,8 +51,19 @@ $ docker push tonygilkerson/rabbitmqsvr:v1
 # verify...
 $ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=demo-vhost -p 156
 72:15672 -p 5672:5672 -p 25672:25672 tonygilkerson/rabbitmqsvr:v1
-
 ```
+
+Make Node-Red Container
+```
+$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/
+
+$ docker build -t tonygilkerson/noderedsvr:v1 .
+$ docker push tonygilkerson/noderedsvr:v1
+
+# verify...
+$ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
+```
+
 
 # Create RabbitMQ task
 
