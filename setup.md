@@ -49,7 +49,9 @@ $ docker build -t tonygilkerson/rabbitmqsvr:v1 .
 $ docker push tonygilkerson/rabbitmqsvr:v1
 
 # verify...
-$ docker run --hostname my-rabbit --name some-rabbit -e RABBITMQ_DEFAULT_VHOST=my_vhost -p 15672:15672 -p 5672:5672 -p 25672:25672 tonygilkerson/rabbitmqsvr:v1
+$ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=demo-vhost -p 156
+72:15672 -p 5672:5672 -p 25672:25672 tonygilkerson/rabbitmqsvr:v1
+
 
 ```
 
