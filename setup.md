@@ -144,8 +144,12 @@ $ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
 }
 
 This is similar to the following docker command:
-$ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=demo-vhost -p 156
-72:15672 -p 5672:5672 -p 25672:25672 tonygilkerson/rabbitmqsvr:v1
+$ docker run --hostname demo-host
+  --name demo-rabbit
+  -e RABBITMQ_DEFAULT_VHOST=demo-vhost
+  -p 15672:15672 -p 5672:5672 -p 25672:25672
+  tonygilkerson/rabbitmqsvr:v1
+
 ```
 
 # Create Node-RED server task
@@ -226,6 +230,37 @@ $ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=d
 This is similar to the following docker command:
 docker run -it --rm -p 1880:1880 tonygilkerson/noderedsvr:v1
 ```
+
+# Install marathon-lb
+
+Install marathon-lb as an external LB, this will take about 3 minutes.  For more detail see detail instruction at: https://docs.mesosphere.com/1.7/usage/service-discovery/marathon-lb/usage/
+
+```
+$ dcos package install marathon-lb
+```
+
+## Verify
+To check that marathon-lb is working; find the IP for your public node and navigate to
+
+```
+http://<public agent ip>:9090/haproxy?stats     
+# such as...
+http://p1.dcos:9090/_haproxy_health_check
+http://p1.dcos:9090/haproxy?status
+```
+
+[[images/haproxy-health-check.PNG]]
+
+Note: Not using an internal load balancer for this project, but did for the ppongsvr project.  See the ppongsvr wiki for more detail (https://github.com/tonygilkerson/demo-node-ping-pong/wiki/demo). 
+
+
+
+
+
+
+
+
+
 
 ***
 
