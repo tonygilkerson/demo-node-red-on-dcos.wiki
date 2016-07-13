@@ -85,21 +85,21 @@ $ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
         {
           "containerPort": 15672,
           "hostPort": 0,
-          "servicePort": 10101,
+          "servicePort": 10000,
           "protocol": "tcp",
           "labels": {}
         },
         {
           "containerPort": 5672,
           "hostPort": 0,
-          "servicePort": 10102,
+          "servicePort": 10002,
           "protocol": "tcp",
           "labels": {}
         },
         {
           "containerPort": 25672,
           "hostPort": 0,
-          "servicePort": 10103,
+          "servicePort": 10003,
           "protocol": "tcp",
           "labels": {}
         }
@@ -126,17 +126,17 @@ $ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
   },
   "portDefinitions": [
     {
-      "port": 10101,
+      "port": 10000,
       "protocol": "tcp",
       "labels": {}
     },
     {
-      "port": 10102,
+      "port": 10001,
       "protocol": "tcp",
       "labels": {}
     },
     {
-      "port": 10103,
+      "port": 10002,
       "protocol": "tcp",
       "labels": {}
     }
@@ -154,40 +154,6 @@ $ docker run --hostname demo-host
 
 # Create Node-RED server task
 ```
-
-##simple
-{
-  "id": "/noderedsvr",
-  "cmd": null,
-  "cpus": 0.5,
-  "mem": 128,
-  "disk": 0,
-  "instances": 0,
-  "container": {
-    "type": "DOCKER",
-    "volumes": [],
-    "docker": {
-      "image": "tonygilkerson/noderedsvr:v1",
-      "network": "HOST",
-      "privileged": false,
-      "parameters": [],
-      "forcePullImage": false
-    }
-  },
-  "labels": {},
-  "portDefinitions": [
-    {
-      "port": 0,
-      "protocol": "tcp",
-      "name": null,
-      "labels": null
-    }
-  ],
-  "env": {},
-  "healthChecks": []
-}
-##end simple
-
 {
   "id": "/noderedsvr",
   "cmd": null,
@@ -205,7 +171,7 @@ $ docker run --hostname demo-host
         {
           "containerPort": 1880,
           "hostPort": 0,
-          "servicePort": 10104,
+          "servicePort": 10004,
           "protocol": "tcp",
           "labels": {}
         }
@@ -220,12 +186,14 @@ $ docker run --hostname demo-host
   },
   "portDefinitions": [
     {
-      "port": 10104,
+      "port": 10004,
       "protocol": "tcp",
       "labels": {}
     }
   ]
 }
+
+***** todo left off here ******
 
 This is similar to the following docker command:
 docker run -it --rm -p 1880:1880 tonygilkerson/noderedsvr:v1
@@ -251,7 +219,7 @@ http://p1.dcos:9090/haproxy?status
 
 [[images/haproxy-health-check.PNG]]
 
-Note: Not using an internal load balancer for this project, but did for the ppongsvr project.  See the ppongsvr wiki for more detail (https://github.com/tonygilkerson/demo-node-ping-pong/wiki/demo). 
+Note: Not using an internal load balancer for this project, but did for the ppongsvr project.  See the ppongsvr wiki for more detail (https://github.com/tonygilkerson/demo-node-ping-pong/wiki/demo).
 
 
 
