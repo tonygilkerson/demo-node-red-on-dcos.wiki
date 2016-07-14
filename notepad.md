@@ -3,7 +3,8 @@
 Use this for now to get me my flows
 
 '''
-echo "the latest flows" | mutt -a "/usr/src/app/flows.json" -s "here are flows" -- tonygilkerson@yahoo.com
+This file is shared, so I am using it to get flows
+C:\Users\tonyg\git-repos\dcos-vagrant
 '''
 
 router flows work:
