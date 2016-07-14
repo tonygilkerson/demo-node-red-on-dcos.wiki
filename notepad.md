@@ -1,5 +1,10 @@
 #temp stuff until I get my cluster back up
 
+Use this for now to get me my flows
+
+'''
+echo "the latest flows" | mutt -a "/usr/src/app/flows.json" -s "here are flows" -- tonygilkerson@yahoo.com
+'''
 
 router flows work:
 ```
