@@ -158,7 +158,7 @@ $ docker run --hostname demo-host
   "id": "/noderedsvr",
   "cmd": null,
   "cpus": 0.5,
-  "mem": 128,
+  "mem": 250,
   "disk": 0,
   "instances": 1,
   "container": {
