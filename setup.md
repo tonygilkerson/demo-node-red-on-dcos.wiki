@@ -4,17 +4,17 @@
 First time do this on workstation...
 ```
 ### CODE
-$ cd ~/Documents/GitHub/demo-node-red-on-dcos
+$ cd ~/git-repos/demo-node-red-on-dcos
 $ git clone https://github.com/tonygilkerson/demo-node-red-on-dcos.git demo-node-red-on-dcos
 
 ### WIKE
-$ cd ~/Documents/GitHub/demo-node-red-on-dcos
+$ cd ~/git-repos/demo-node-red-on-dcos
 $ git clone https://github.com/tonygilkerson/demo-node-red-on-dcos.wiki.git demo-node-red-on-dcos.wiki
 ```
 
 otherwise just do this...
 ```
-$ cd ~/Documents/GitHub/demo-node-red-on-dcos
+$ cd ~/git-repos/demo-node-red-on-dcos
 ````
 
 # Build Containers
@@ -43,7 +43,7 @@ docker@boot2docker:~$
 
 Make RabbitMQ Container
 ```
-$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/rabbitmq/
+$ cd /c/Users/Tony/git-repos/demo-node-red-on-dcos/mkContainers/rabbitmq/
 
 $ docker build -t tonygilkerson/rabbitmqsvr:v1 .
 $ docker push tonygilkerson/rabbitmqsvr:v1
@@ -55,7 +55,7 @@ $ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=d
 
 Make Node-Red Container
 ```
-$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/
+$ cd /c/Users/Tony/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/
 
 $ docker build -t tonygilkerson/noderedsvr:v1 .
 $ docker push tonygilkerson/noderedsvr:v1
