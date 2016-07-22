@@ -29,87 +29,9 @@ export DCOS_CONFIG_PATH=etc/config-1.7.yaml
 $ chmod +x aegExport-for-VagrantConfig.sh
 $ . ./aegExport-for-VagrantConfig.sh
 
-```
+# VM settings
+$ cp ~/git-repos/demo-node-red-on-dcos/VagrantConfig.yaml ~/git-repos/dcos-vagrant/
 
-edit the **VagrantConfig.yaml** file and make look like the following:
-```
-m1:
-  ip: 192.168.65.90
-  cpus: 2
-  memory: 1024
-  type: master
-m2:
-  ip: 192.168.65.95
-  cpus: 2
-  memory: 1024
-  type: master
-m3:
-  ip: 192.168.65.101
-  cpus: 2
-  memory: 1024
-  type: master
-a1:
-  ip: 192.168.65.111
-  cpus: 4
-  memory: 4096
-  memory-reserved: 512
-  type: agent-private
-a2:
-  ip: 192.168.65.121
-  cpus: 4
-  memory: 1536
-  memory-reserved: 512
-  type: agent-private
-a3:
-  ip: 192.168.65.131
-  cpus: 4
-  memory: 1536
-  memory-reserved: 512
-  type: agent-private
-a4:
-  ip: 192.168.65.141
-  cpus: 4
-  memory: 1536
-  memory-reserved: 512
-  type: agent-private
-a5:
-  ip: 192.168.65.151
-  cpus: 4
-  memory: 1536
-  memory-reserved: 512
-  type: agent-private
-a6:
-  ip: 192.168.65.161
-  cpus: 4
-  memory: 1536
-  memory-reserved: 512
-  type: agent-private
-p1:
-  ip: 192.168.65.60
-  cpus: 2
-  memory: 2048
-  memory-reserved: 512
-  type: agent-public
-  aliases:
-  - spring.acme.org
-  - oinker.acme.org
-p2:
-  ip: 192.168.65.70
-  cpus: 2
-  memory: 1024
-  memory-reserved: 512
-  type: agent-public
-p3:
-  ip: 192.168.65.80
-  cpus: 2
-  memory: 1024
-  memory-reserved: 512
-  type: agent-public
-boot:
-  ip: 192.168.65.50
-  cpus: 2
-  memory: 1024
-  type: boot
 ```
 
 # vagrant up!
@@ -322,7 +244,8 @@ docker run -it --rm -p 1880:1880 tonygilkerson/noderedsvr:v1
 Install marathon-lb as an external LB, this will take about 3 minutes.  For more detail see detail instruction at: https://docs.mesosphere.com/1.7/usage/service-discovery/marathon-lb/usage/
 
 ```
-$ dcos package install marathon-lb
+$ cd ~/git-repos/demo-node-red-on-dcos
+$ dcos package install marathon-lb --options=marathon-lb-config.json
 ```
 
 ***** todo left off here ******
