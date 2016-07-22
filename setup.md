@@ -43,7 +43,7 @@ docker@boot2docker:~$
 
 Make RabbitMQ Container
 ```
-$ cd /c/Users/Tony/git-repos/demo-node-red-on-dcos/mkContainers/rabbitmq/
+$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/rabbitmq/
 
 $ docker build -t tonygilkerson/rabbitmqsvr:v1 .
 $ docker push tonygilkerson/rabbitmqsvr:v1
@@ -55,7 +55,7 @@ $ docker run --hostname demo-host --name demo-rabbit -e RABBITMQ_DEFAULT_VHOST=d
 
 Make Node-Red Container
 ```
-$ cd /c/Users/Tony/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/
+$ cd /c/Users/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/
 
 $ docker build -t tonygilkerson/noderedsvr:v1 .
 $ docker push tonygilkerson/noderedsvr:v1
@@ -252,13 +252,13 @@ virtual host: my_vhost
 
 
 $ ssh docker@192.168.99.100
-$ cd /c/Users/IBM_ADMIN/Documents/GitHub/demo-node-red-on-dcos/mkContainers/noderedsvr
+$ cd /c/tonyg/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr
 
 
 Note, currently doing build on boot2docker VM.  Native docker is coming to Windows soon :-)
 
 ```
-tonyg@ADMINIB-H00357J MINGW64 ~/Documents/GitHub/demo-node-ping-pong/mkContainers (master)
+tonyg@ADMINIB-H00357J MINGW64 ~/git-repos/demo-node-ping-pong/mkContainers (master)
 $ ssh docker@192.168.99.100
 docker@192.168.99.100's password:
                         ##         .
@@ -276,9 +276,9 @@ docker@192.168.99.100's password:
 |_.__/ \___/ \___/ \__|_____\__,_|\___/ \___|_|\_\___|_|
 Boot2Docker version 1.9.1, build master : cef800b - Fri Nov 20 19:33:59 UTC 2015
 Docker version 1.9.1, build a34a1d5
-docker@default:~$ cd /c/Users/IBM_ADMIN/Documents/GitHub/demo-node-ping-pong/mkContainers/
+docker@default:~$ cd /c/tonyg/git-repos/demo-node-ping-pong/mkContainers/
 
-docker@default:/c/Users/IBM_ADMIN/Documents/GitHub/demo-node-ping-pong/mkContainers$
+docker@default:/c/tonyg/git-repos/demo-node-ping-pong/mkContainers$
 $ cp echov1.js echo.js
 $ docker build -t tonygilkerson/ppongsvr:v1 .
 $ docker push tonygilkerson/ppongsvr:v1
