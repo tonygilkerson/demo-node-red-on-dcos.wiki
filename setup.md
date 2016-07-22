@@ -1,3 +1,115 @@
+# Install DCOS on Vagrant
+
+For detail instructions see https://dcos.io/docs/1.7/administration/installing/local/
+
+If needed:
+1. Install vagrant
+2. Install git 
+3. Do the following setup
+ 
+```
+#Close the vagrant dcos repo
+$ cd ~/git-repors
+$ git clone https://github.com/dcos/dcos-vagrant
+
+# copy the DCOS install into the dcos-vagrant folder:
+$ cd ~/git-repos/dcos-vagrant
+$ curl -O https://downloads.dcos.io/dcos/EarlyAccess/dcos_generate_config.sh
+
+# give your user full access to the hosts file to prevent pop-ups
+# install hostmanager
+$ vagrant plugin install vagrant-hostmanager
+
+# vim aegExport-for-VagrantConfig.sh
+#!/bin/bash
+export DCOS_CONFIG_PATH=etc/config-1.7.yaml
+
+# then source the file
+$ chmod +x aegExport-for-VagrantConfig.sh
+$ . ./aegExport-for-VagrantConfig.sh
+
+```
+
+edit the **VagrantConfig.yaml** file and make look like the following:
+```
+m1:
+  ip: 192.168.65.90
+  cpus: 2
+  memory: 1024
+  type: master
+m2:
+  ip: 192.168.65.95
+  cpus: 2
+  memory: 1024
+  type: master
+m3:
+  ip: 192.168.65.101
+  cpus: 2
+  memory: 1024
+  type: master
+a1:
+  ip: 192.168.65.111
+  cpus: 4
+  memory: 4096
+  memory-reserved: 512
+  type: agent-private
+a2:
+  ip: 192.168.65.121
+  cpus: 4
+  memory: 1536
+  memory-reserved: 512
+  type: agent-private
+a3:
+  ip: 192.168.65.131
+  cpus: 4
+  memory: 1536
+  memory-reserved: 512
+  type: agent-private
+a4:
+  ip: 192.168.65.141
+  cpus: 4
+  memory: 1536
+  memory-reserved: 512
+  type: agent-private
+a5:
+  ip: 192.168.65.151
+  cpus: 4
+  memory: 1536
+  memory-reserved: 512
+  type: agent-private
+a6:
+  ip: 192.168.65.161
+  cpus: 4
+  memory: 1536
+  memory-reserved: 512
+  type: agent-private
+p1:
+  ip: 192.168.65.60
+  cpus: 2
+  memory: 2048
+  memory-reserved: 512
+  type: agent-public
+  aliases:
+  - spring.acme.org
+  - oinker.acme.org
+p2:
+  ip: 192.168.65.70
+  cpus: 2
+  memory: 1024
+  memory-reserved: 512
+  type: agent-public
+p3:
+  ip: 192.168.65.80
+  cpus: 2
+  memory: 1024
+  memory-reserved: 512
+  type: agent-public
+boot:
+  ip: 192.168.65.50
+  cpus: 2
+  memory: 1024
+  type: boot
+```
 
 # Get repo  
 
