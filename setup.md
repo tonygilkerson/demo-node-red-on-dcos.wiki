@@ -267,9 +267,9 @@ Note: Not using an internal load balancer for this project, but did for the ppon
 
 At this point everything should be exposed through the LB.
 
-* http://p1.dcos:10000/  RabbitMQ admin
-* http://p1.dcos:10002/  RabbitMQ exchange
-* 
+* http://p1.dcos:10002/  RabbitMQ admin
+* http://p1.dcos:10003/  RabbitMQ exchange
+* http://p1.dcos:10004/  Node-Red Flow Editor
 
 ***
 
