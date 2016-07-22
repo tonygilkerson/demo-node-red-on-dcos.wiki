@@ -52,7 +52,7 @@ router flows work:
     "type": "amqp-server",
     "z": "1cacabe3.36b064",
     "host": "p1.dcos",
-    "port": "10001",
+    "port": "10003",
     "vhost": "demo-vhost",
     "keepalive": "30",
     "usetls": false,
