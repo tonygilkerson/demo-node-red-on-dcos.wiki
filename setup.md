@@ -3,9 +3,10 @@
 For detail instructions see https://dcos.io/docs/1.7/administration/installing/local/
 
 If needed:
-1. Install vagrant
-2. Install git 
-3. Do the following setup
+
+* Install vagrant
+* Install git 
+* Do the following setup
  
 ```
 #Close the vagrant dcos repo
