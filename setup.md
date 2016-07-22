@@ -112,6 +112,12 @@ boot:
   type: boot
 ```
 
+# vagrant up!
+
+```
+vagrant up m1 a1 a2 a3 p1 boot
+```
+
 # Get repo  
 
 First time do this on workstation...
@@ -306,7 +312,6 @@ $ docker run --hostname demo-host
   ]
 }
 
-***** todo left off here ******
 
 This is similar to the following docker command:
 docker run -it --rm -p 1880:1880 tonygilkerson/noderedsvr:v1
@@ -319,6 +324,8 @@ Install marathon-lb as an external LB, this will take about 3 minutes.  For more
 ```
 $ dcos package install marathon-lb
 ```
+
+***** todo left off here ******
 
 ## Verify
 To check that marathon-lb is working; find the IP for your public node and navigate to
