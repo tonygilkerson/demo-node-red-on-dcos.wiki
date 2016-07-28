@@ -113,7 +113,7 @@ $ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
   "id": "/rabbitmq",
   "cmd": null,
   "cpus": 0.5,
-  "mem": 250,
+  "mem": 512,
   "disk": 0,
   "instances": 1,
   "container": {
