@@ -207,7 +207,7 @@ $ docker run --hostname demo-host
     "volumes": [],
     "docker": {
       "image": "tonygilkerson/noderedsvr:v1",
-      "network": "HOST",
+      "network": "BRIDGE",
       "portMappings": [
         {
           "containerPort": 1880,
@@ -218,10 +218,10 @@ $ docker run --hostname demo-host
         }
       ],
       "privileged": false,
-      "parameters": [],
       "forcePullImage": false
     }
   },
+ 
   "labels": {
     "HAPROXY_GROUP": "external, internal"
   },
