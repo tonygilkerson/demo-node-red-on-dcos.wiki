@@ -167,17 +167,17 @@ $ docker run --name demo-nodered -p 1880:1880 tonygilkerson/noderedsvr:v1
   },
   "portDefinitions": [
     {
-      "port": 10000,
-      "protocol": "tcp",
-      "labels": {}
-    },
-    {
-      "port": 10001,
-      "protocol": "tcp",
-      "labels": {}
-    },
-    {
       "port": 10002,
+      "protocol": "tcp",
+      "labels": {}
+    },
+    {
+      "port": 10003,
+      "protocol": "tcp",
+      "labels": {}
+    },
+    {
+      "port": 10004,
       "protocol": "tcp",
       "labels": {}
     }
@@ -227,7 +227,7 @@ $ docker run --hostname demo-host
   },
   "portDefinitions": [
     {
-      "port": 10004,
+      "port": 10001,
       "protocol": "tcp",
       "labels": {}
     }
