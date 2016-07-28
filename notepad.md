@@ -4,7 +4,7 @@ Use this for now to get me my flows
 
 '''
 # from a1.docs <or where ever node-red is running>
-[vagrant@a1 tmp]$ docker cp <container-id>:/usr/src/app/flows.json /tmp
+[vagrant@a1 tmp]$ docker cp [container-id]:/usr/src/app/flows.json /tmp
 
 # from git bash
 $ cd ~/git-repos/demo-node-red-on-dcos/mkContainers/noderedsvr/noderedcfg
