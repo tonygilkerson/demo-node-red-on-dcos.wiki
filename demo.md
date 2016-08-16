@@ -13,7 +13,7 @@ are used to initiate the flow.
 ```
 {
   "accountId": "acct1",
-  "routeAction": "START",
+  "routeAction": "ROUTE",
   "wfdSessionId": "eventId-GUID",
   "eventId": "eventId-GUID",
   "eventDateTime": "20170205T23:25:32.000+0000",
@@ -38,7 +38,7 @@ Here is the schemp for an initial flow message
       "type": "string"
     },
     "routeAction": {
-      "description": "START - start a flow, ROUTE - continue an existing flow, END - end a flow.",
+      "description": "ROUTE - continue an existing flow, END - end a flow.",
       "type": "string"
     },
     "wfdSessionId": {
@@ -126,7 +126,7 @@ Here is the schemp for an initial flow message
 
 {
   "accountId": "acct1",
-  "routeAction": "START",
+  "routeAction": "ROUTE",
   "wfdSessionId": "eventId-GUID",
   "eventId": "eventId-GUID",
   "eventDateTime": "20170205T23:25:32.000+0000",
