@@ -1,5 +1,3 @@
-# The Init ReamMe
-
 # Initiators 
 
 Data from an external system is received by and endpoint and sent to the router 
@@ -7,35 +5,20 @@ where a bespoke flow is performed.
 
 ## Flow Initiation Message Construction 
 Once data is recieved from the endpoint the connector must construct a *Flow Initiation Message* 
-and then that message to the router exchange to initiate the flow
+and send that message to the router exchange to initiate the flow
 
-Here is the fake order message we will use to start the flow
+The message below will make a WSG request to get items, if any items are found they 
+are used to initiate the flow.
 
 ```
 {
   "accountId": "acct1",
-  "locationId": "loc1",
-  "deviceId": "dev1",
-  "destination": "SHOPIFY",
   "routeAction": "START",
-  "documentType": "ITEMS",
-  "documentName": "items123.dat",
-  "flowSesionId": "flowSessionId-GUID",
+  "wfdSessionId": "eventId-GUID",
   "eventId": "eventId-GUID",
   "eventDateTime": "20170205T23:25:32.000+0000",
-  "eventType": "ERP",
-  "flowContext": {
-    "testProdFlag": "TEST",
-    "altBillingAccount": "acct999"
-  },
-  "payloadAttachments": [
-    {
-      "fileName": "items123.dat",
-      "fileStorageId": "items123-storage-GUID",
-      "charEncoding": "UTF-8",
-      "fileType": "ITEM"
-    }
-  ]
+  "eventType": "WSG_GET_ITEM_REQUEST",
+  "eventSource": "SCHEDULER"
 }
 
 
@@ -45,43 +28,23 @@ Here is the schemp for an initial flow message
 
 ```
 {
-      "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "Flow Initiation",
-  "description": "The first message in a flow",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Routing Message",
+  "description": "Description of an orchestrated message",
   "type": "object",
   "properties": {
     "accountId": {
       "description": "A unique Id for the organization that owns this message.",
       "type": "string"
     },
-    "locationId": {
-      "description": "A unique Id for the device location.",
-      "type": "string"
-    },
-    "deviceId": {
-      "description": "A unique Id for the device.",
-      "type": "string"
-    },  
-    "destination": {
-      "description": "The destinaton such as SHOPIFY, EBAY, AMAZON, etc...",
-      "type": "string"
-    },
     "routeAction": {
       "description": "START - start a flow, ROUTE - continue an existing flow, END - end a flow.",
       "type": "string"
     },
-    "documentType": {
-      "description": "The payload type i.e. ORDERS, ITEMS, SALES, etc..",
+    "wfdSessionId": {
+      "description": "A globally unique ID for this run-time instance of the workflow, used for tracking.",
       "type": "string"
     },
-    "documentName": {
-      "description": "A name for the payload type such as an Order Number, a File Name, a Batch ID etc.",
-      "type": "string"
-    },    
-    "flowSessionId": {
-      "description": "A globally unique ID for this flow.  This will be used for tracking",
-      "type": "string"
-    },    
     "eventId": {
       "description": "A globally unique ID for this event.  This will be used for tracking",
       "type": "string"
@@ -91,7 +54,11 @@ Here is the schemp for an initial flow message
       "type": "string"
     },
     "eventType": {
-      "description": "The type of event such as ERP, ORDER_PROCESSING, ITEM_PROCESSING, SUPPLIER_PROCESSING etc.. ",
+      "description": "The type of event such as ECOM_GET_ITEM, ERP_GET_ITEM, ECOM_GET_ORDER, ERP_GET_ORDER,  etc.. ",
+      "type": "string"
+    },
+    "eventSource": {
+      "description": "The name of the event producer, WSG, ROUTER, TX, etc...",
       "type": "string"
     },
     "flowContext": {
@@ -106,7 +73,17 @@ Here is the schemp for an initial flow message
       "items": {
         "type": "object",
         "properties": {
-          "fileName": {
+          "location": {
+            "type": "string",
+            "description": "INLINE or ATTACHED, if Attached then fileStorageId is required, if INLINE then inlineData is required ",
+            "required": true
+          },
+          "inlineData": {
+            "type": "string",
+            "description": "The file data",
+            "required": false
+          },          
+         "fileName": {
             "type": "string",
             "description": "The file name",
             "required": true
@@ -114,7 +91,7 @@ Here is the schemp for an initial flow message
           "fileStorageId": {
             "type": "string",
             "description": "A unique storage id used to retrieve the file if needed",
-            "required": true
+            "required": false
           },
           "charEncoding": {
             "type": "string",
@@ -134,16 +111,39 @@ Here is the schemp for an initial flow message
   },
   "required": [
     "accountId",
-    "locationId",
     "routeAction",
-    "deviceId",
     "eventId",
     "eventDateTime",
-    "eventType"
+    "eventType",
+    "eventSource"
   ]
 }
 ```
 
+## A sample with payload and flowcontext
 
+```
 
-# GetItem Flow
+{
+  "accountId": "acct1",
+  "routeAction": "START",
+  "wfdSessionId": "eventId-GUID",
+  "eventId": "eventId-GUID",
+  "eventDateTime": "20170205T23:25:32.000+0000",
+  "eventType": "WSG_GET_ITEM_REQUEST",
+  "eventSource": "SCHEDULER",
+  "flowContext": {
+    "testProdFlag": "TEST",
+    "altBillingAccount": "acct999"
+  },
+  "payloadAttachments": [
+    {
+      "fileName": "items123.dat",
+      "fileStorageId": "items123-storage-GUID",
+      "charEncoding": "UTF-8",
+      "fileType": "ITEM"
+    }
+  ]
+}
+
+```
