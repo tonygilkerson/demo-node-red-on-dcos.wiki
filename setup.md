@@ -9,7 +9,7 @@ If needed:
 * Do the following setup
  
 ```
-#Close the vagrant dcos repo
+#Clone the vagrant dcos repo
 $ cd ~/git-repors
 $ git clone https://github.com/dcos/dcos-vagrant
 
