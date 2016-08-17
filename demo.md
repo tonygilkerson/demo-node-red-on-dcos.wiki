@@ -23,12 +23,23 @@ are used to initiate the flow.
   "flowContext": {
     "testProdFlag": "TEST",
     "altBillingAccount": "acct999"
-  }
+  },
+  "payloadAttachments": [
+    {
+      "fileName": "dummy.dat",
+      "fileStorageId": "storage-GUID",
+      "charEncoding": "UTF-8",
+      "fileType": "TXT",
+      "location": "STORAGE"
+    }
+  ]
 }
+
+
 
 ```
 
-Here is the schemp for an initial flow message
+Here is the schema for an initial flow message
 
 ```
 {
@@ -79,7 +90,7 @@ Here is the schemp for an initial flow message
         "properties": {
           "location": {
             "type": "string",
-            "description": "INLINE or ATTACHED, if Attached then fileStorageId is required, if INLINE then inlineData is required ",
+            "description": "INLINE or STORAGE, if STORAGE then fileStorageId is required, if INLINE then inlineData is required ",
             "required": true
           },
           "inlineData": {
