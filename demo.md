@@ -11,6 +11,7 @@ The message below will make a WSG request to get items, if any items are found t
 are used to initiate the flow.
 
 ```
+
 {
   "accountId": "acct1",
   "routeAction": "ROUTE",
@@ -18,9 +19,12 @@ are used to initiate the flow.
   "eventId": "eventId-GUID",
   "eventDateTime": "20170205T23:25:32.000+0000",
   "eventType": "WSG_GET_ITEM_REQUEST",
-  "eventSource": "SCHEDULER"
+  "eventSource": "SCHEDULER",
+  "flowContext": {
+    "testProdFlag": "TEST",
+    "altBillingAccount": "acct999"
+  }
 }
-
 
 ```
 
